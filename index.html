@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,12 +85,8 @@ body {
  max-width:370px;
  border:1px solid #ff3737;
  border-radius:19px;
- background:
- linear-gradient(150deg,#250808,#07140f 65%,#071426);
- box-shadow:
- 0 0 20px #ff160b66,
- 0 0 35px #00ff8833,
- 0 0 45px #167dff22;
+ background:linear-gradient(150deg,#250808,#07140f 65%,#071426);
+ box-shadow:0 0 20px #ff160b66,0 0 35px #00ff8833,0 0 45px #167dff22;
  overflow:hidden;
 }
 
@@ -145,10 +140,7 @@ body {
  overflow:hidden;
  border:3px solid #ff453b;
  background:#07140e;
- box-shadow:
- 0 0 12px #ff2500,
- 0 0 25px #00ff8844,
- 0 0 35px #176fff33;
+ box-shadow:0 0 12px #ff2500,0 0 25px #00ff8844,0 0 35px #176fff33;
 }
 
 .logo img {
@@ -285,8 +277,6 @@ body {
  letter-spacing:1px;
 }
 
-/* GAME BUTTONS */
-
 .game-section {
  margin-top:15px;
  color:#54eaff;
@@ -299,16 +289,12 @@ body {
  margin-bottom:9px;
  border:1px solid #57ffb0;
  border-radius:10px;
- background:
- linear-gradient(100deg,#064b32,#087c50,#12b96d);
+ background:linear-gradient(100deg,#064b32,#087c50,#12b96d);
  color:#eafff2;
  font-size:12px;
  font-weight:900;
  letter-spacing:1.5px;
- box-shadow:
- 0 0 10px #00ff8866,
- 0 0 20px #00ff8822,
- inset 0 0 10px #ffffff12;
+ box-shadow:0 0 10px #00ff8866,0 0 20px #00ff8822,inset 0 0 10px #ffffff12;
  cursor:pointer;
  transition:.2s;
 }
@@ -455,7 +441,7 @@ body {
  </div>
 
  <div class="footer">
-  GPS GAMERZ • PREMIUM ACCESS ☠️
+  GPS GAMERZ • PREMIUM ☠️
  </div>
 
 </div>
@@ -480,7 +466,7 @@ const status = document.getElementById("status");
 const features = document.querySelectorAll(".feature");
 
 function unlockPanel() {
- if(document.getElementById("password").value === "2") {
+ if(document.getElementById("password").value === "1") {
   login.style.display = "none";
   panel.style.display = "block";
   document.getElementById("error").innerText = "";
@@ -509,14 +495,21 @@ connect.addEventListener("change",function() {
  }
 });
 
+// DIRECT GAME OPEN + PLAY STORE FALLBACK
+
 function openGame(packageName) {
+
  const storeURL =
- "https://play.google.com/store/apps/details?id=" + packageName;
+ "https://play.google.com/store/apps/details?id=" +
+ packageName;
 
  const intentURL =
- "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" +
- packageName +
- ";S.browser_fallback_url=" +
+ "intent://#Intent;" +
+ "scheme=android-app;" +
+ "action=android.intent.action.MAIN;" +
+ "category=android.intent.category.LAUNCHER;" +
+ "package=" + packageName + ";" +
+ "S.browser_fallback_url=" +
  encodeURIComponent(storeURL) +
  ";end";
 
